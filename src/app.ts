@@ -5,7 +5,9 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import dns from 'node:dns';
-import connectDB from './config/db.js';
+import connectDB from './config/db.ts';
+import categoryRoutes from './routes/categoryRoutes.ts';
+
 
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 
@@ -21,7 +23,8 @@ app.use(cors()); // ফ্রন্টএন্ড থেকে রিকোয়�
 app.use(helmet()); // সিকিউরিটি বাড়ানোর জন্য
 app.use(morgan('dev')); // টার্মিনালে API রিকোয়েস্ট দেখার জন্য
 
-// বেসিক টেস্ট রাউট
+app.use('/api/categories', categoryRoutes);
+
 app.get('/', (req: Request, res: Response) => {
     res.json({ message: 'Welcome to News Portal API 🚀' });
 });
